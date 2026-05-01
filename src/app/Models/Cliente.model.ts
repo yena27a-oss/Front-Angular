@@ -5,6 +5,7 @@ export interface Cliente {
   telefono: string;
   direccion: string;
   cedula: string;
-  estado: BigInteger;
-  lectura: float;
-  numeroMedidor: integer;
+  estado: boolean;
+  lectura: number | null;
+  numeroMedidor: number | null;
+}

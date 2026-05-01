@@ -1,0 +1,111 @@
+// Variables locales inspiradas en Pureza Rural
+$azul-oscuro: #003366;
+$azul-vibrante: #00A8E8;
+$blanco: #ffffff;
+
+.home-wrapper {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.hero-section {
+  background: url('/assets/Imagenes acueducto/fondo-agua.jpg') center/cover; // Asegúrate de que la ruta exista
+  height: 400px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: $blanco;
+
+  .overlay {
+    background: rgba(0, 51, 102, 0.7); // Azul oscuro con transparencia
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+
+  p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 50px 20px;
+  margin-top: -50px; // Sube un poco las tarjetas sobre el hero
+}
+
+.card-access {
+  background: $blanco;
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 51, 102, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 4px solid transparent;
+
+  &:hover {
+    transform: translateY(-10px);
+    border-bottom: 4px solid $azul-vibrante;
+    
+    .icon-box {
+      background: $azul-vibrante;
+      color: $blanco;
+    }
+  }
+
+  .icon-box {
+    width: 70px;
+    height: 70px;
+    background: rgba($azul-vibrante, 0.1);
+    color: $azul-vibrante;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+    transition: 0.3s;
+  }
+
+  h3 {
+    color: $azul-oscuro;
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+
+  p {
+    color: #666;
+    font-size: 0.95rem;
+  }
+}
+
+.btn-main {
+  background: $azul-vibrante;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 700;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    background: darken($azul-vibrante, 10%);
+    box-shadow: 0 5px 15px rgba(0, 168, 232, 0.4);
+  }
+}

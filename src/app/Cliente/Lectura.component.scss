@@ -1,0 +1,43 @@
+$azul-pureza: #003366;
+$naranja-campo: #FF8C00;
+
+.lectura-container {
+  padding: 30px;
+  
+  .title-blue { color: $azul-pureza; font-weight: 800; margin-bottom: 20px; }
+}
+
+.form-lectura {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+
+  input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+}
+
+.btn-save {
+  background: $naranja-campo;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  
+  &:hover { background: darken($naranja-campo, 10%); }
+}
+
+.table-rural {
+  width: 100%;
+  border-collapse: collapse;
+  th { background: $azul-pureza; color: white; padding: 12px; }
+  td { padding: 12px; border-bottom: 1px solid #eee; }
+}

@@ -1,0 +1,61 @@
+.container {
+    max-width: 1200px;
+    margin-top: 20px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+h2, h4 {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #34495e;
+}
+
+.table {
+    margin-top: 10px;
+    
+    thead {
+        border-radius: 8px;
+    }
+    
+    tbody tr {
+        transition: background-color 0.3s;
+        &:hover {
+            background-color: #f8f9fa;
+        }
+    }
+}
+
+.badge {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 500;
+    transition: transform 0.2s;
+
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+.search-section {
+    background-color: #f1f4f8;
+}
+
+.alert {
+    border-radius: 10px;
+    border: none;
+}

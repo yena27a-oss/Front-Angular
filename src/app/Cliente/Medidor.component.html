@@ -1,0 +1,89 @@
+<div class="container">
+    <h2 class="text-center my-4">Gestión de Medidores</h2>
+
+    <div class="search-section card p-3 mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <input type="text" [formControl]="filtroSerial" class="form-control" placeholder="Buscar por número de serial...">
+            </div>
+            <div class="col-md-4">
+                <button (click)="buscarPorSerial()" class="btn btn-primary me-2">Buscar</button>
+                <button (click)="limpiarBusqueda()" class="btn btn-secondary">Limpiar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h4>{{ editandoId ? 'Editar' : 'Registrar' }} Medidor</h4>
+                <form [formGroup]="form" (ngSubmit)="guardar()">
+                    <div class="mb-3">
+                        <label class="form-label">Número de Serial</label>
+                        <input type="text" formControlName="serial" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Marca</label>
+                        <input type="text" formControlName="marca" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Estado</label>
+                        <select formControlName="estado" class="form-select">
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fecha de Instalación</label>
+                        <input type="date" formControlName="fechaInstalacion" class="form-control">
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+                            {{ editandoId ? 'Actualizar' : 'Guardar' }}
+                        </button>
+                        <button *ngIf="editandoId" type="button" (click)="cancelarEdicion()" class="btn btn-danger">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card p-3 shadow-sm">
+                <div *ngIf="cargando" class="text-center">Cargando...</div>
+                
+                <table class="table table-hover" *ngIf="!cargando">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Serial</th>
+                            <th>Marca</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let medidor of medidores">
+                            <td>{{ medidor.serial }}</td>
+                            <td>{{ medidor.marca }}</td>
+                            <td>
+                                <span [class]="medidor.estado === 'Activo' ? 'badge bg-success' : 'badge bg-warning'">
+                                    {{ medidor.estado }}
+                                </span>
+                            </td>
+                            <td>
+                                <button (click)="iniciarEdicion(medidor)" class="btn btn-sm btn-info me-1">Editar</button>
+                                <button (click)="eliminar(medidor.id)" class="btn btn-sm btn-danger">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="mensaje !== ' '" class="alert alert-success mt-3">{{ mensaje }}</div>
+    <div *ngIf="error !== ' '" class="alert alert-danger mt-3">{{ error }}</div>
+</div>
